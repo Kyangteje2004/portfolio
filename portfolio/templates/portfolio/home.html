@@ -1,0 +1,282 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Khia Faith Teje — Computer Science Student at NORSU | Python Developer Portfolio">
+  <title>Khia Faith Teje — Portfolio</title>
+  <link rel="stylesheet" href="{% static 'portfolio/css/style.css' %}">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+</head>
+<body>
+
+  <!-- MESSAGES -->
+  {% if messages %}
+  <div class="messages-container">
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }}">
+      ✓ {{ message }}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="#home" class="nav-brand">Home<span></span></a>
+    <button class="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#contact" class="nav-cta">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Computer Science Student</div>
+      <h1 class="hero-name">
+        Khia Faith
+        <strong>Teje</strong>
+      </h1>
+      <p class="hero-title">Python Developer & Web Enthusiast</p>
+      <p class="hero-description">
+        A passionate Computer Science student at Negros Oriental State University,
+        crafting clean code and dynamic web experiences with Python and Django.
+      </p>
+      <div class="hero-actions">
+        <a href="#certifications" class="btn-primary">View Certifications →</a>
+        <a href="#contact" class="btn-outline">Get In Touch</a>
+      </div>
+    </div>
+
+    <div class="hero-image-wrapper">
+      <div class="hero-badge">
+        <span style="font-size:1.2rem">🌸</span>
+        <span>NORSU<br>Student</span>
+      </div>
+      <div class="hero-image-frame">
+        <img src="{% static 'portfolio/images/profile.jpeg' %}" alt="Khia Faith Teje">
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-header reveal">
+      <div class="section-label">Get To Know Me</div>
+      <h2 class="section-title">About <em>Me</em></h2>
+    </div>
+
+    <div class="about-grid">
+      <div class="reveal">
+        <div class="about-stats">
+          <div class="stat-card">
+            <span class="stat-number">3+</span>
+            <span class="stat-label">Certifications</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">2+</span>
+            <span class="stat-label">Projects</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">🐍</span>
+            <span class="stat-label">Python Focus</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">🌿</span>
+            <span class="stat-label">Django Dev</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-text reveal">
+        <p>
+          Hi! I'm <strong>Khia Faith Teje</strong>, a dedicated Computer Science student at
+          <strong>Negros Oriental State University (NORSU)</strong>. I'm passionate about
+          technology and love turning ideas into functional, beautiful software.
+        </p>
+        <p>
+          My journey in tech began with <strong>Python</strong> — a language I fell in love with
+          for its elegance and versatility. I've been expanding my skills into
+          <strong>Django web development</strong>, building dynamic web applications from the ground up.
+        </p>
+        <p>
+          I believe in continuous learning and have completed several certifications to sharpen my
+          skills. When I'm not coding, you'll find me on the volleyball court or catching a great movie.
+        </p>
+
+        <div class="hobby-tags">
+          <span class="hobby-tag">🏐 Volleyball</span>
+          <span class="hobby-tag">🎬 Movies</span>
+          <span class="hobby-tag">🐍 Python</span>
+          <span class="hobby-tag">🌐 Web Dev</span>
+          <span class="hobby-tag">📚 Learning</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-header reveal">
+      <div class="section-label">What I Know</div>
+      <h2 class="section-title">Technical <em>Skills</em></h2>
+    </div>
+
+    <div class="skills-grid">
+      {% for skill in skills %}
+      <div class="skill-item reveal">
+        <div class="skill-top">
+          <span class="skill-name">
+            <span class="skill-icon">{{ skill.icon }}</span>
+            {{ skill.name }}
+          </span>
+          <span class="skill-percent">{{ skill.level }}%</span>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-fill" data-width="{{ skill.level }}" style="width: 0%"></div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications">
+    <div class="section-header reveal">
+      <div class="section-label">Achievements</div>
+      <h2 class="section-title">Certifications & <em>Training</em></h2>
+    </div>
+
+    <!-- Featured Certificate (actual image) -->
+    <div class="cert-image-card reveal" style="margin-bottom: 2rem;">
+      <img src="{% static 'portfolio/images/certificate.jpeg' %}" alt="GeeksforGeeks Python Skill Up Certificate">
+      <div class="cert-image-info">
+        <span class="cert-badge-icon">🏆</span>
+        <h3>Python Skill Up</h3>
+        <p>
+          Issued by <strong>GeeksforGeeks × NationSkillUp</strong>. This certificate recognizes
+          the dedication, consistency, and successful completion of the Python Skill Up course.
+        </p>
+        <div>
+          <span class="cert-verified-badge">✓ Verified — 2024</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cert-grid">
+      {% for cert in certifications %}
+      {% if not forloop.first %}
+      <div class="cert-card reveal">
+        <div class="cert-card-accent"></div>
+        <div class="cert-card-body">
+          <span class="cert-badge-icon">{{ cert.badge }}</span>
+          <h3>{{ cert.title }}</h3>
+          <div class="cert-issuer">{{ cert.issuer }}</div>
+          <p class="cert-desc">{{ cert.description }}</p>
+          <span class="cert-year">{{ cert.year }}</span>
+        </div>
+      </div>
+      {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-header reveal">
+      <div class="section-label">Reach Out</div>
+      <h2 class="section-title">Let's <em>Connect</em></h2>
+    </div>
+
+    <div class="contact-layout">
+      <div class="reveal">
+        <div class="contact-info">
+          <h3>I'd love to hear from you.</h3>
+          <p>
+            Whether you have an opportunity, a question, or just want to say hello —
+            my inbox is always open!
+          </p>
+
+          <div class="contact-details">
+            <a href="mailto:kyangteje@gmail.com" class="contact-item">
+              <div class="contact-item-icon">📧</div>
+              <div class="contact-item-text">
+                <span class="contact-item-label">Email</span>
+                <span class="contact-item-value">kyangteje@gmail.com</span>
+              </div>
+            </a>
+
+            <div class="contact-item">
+              <div class="contact-item-icon">🎓</div>
+              <div class="contact-item-text">
+                <span class="contact-item-label">University</span>
+                <span class="contact-item-value">Negros Oriental State University</span>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item-icon">📍</div>
+              <div class="contact-item-text">
+                <span class="contact-item-label">Location</span>
+                <span class="contact-item-value">Negros Oriental, Philippines</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-wrapper reveal">
+        <h3>Send a Message</h3>
+        <form method="POST" action="#contact">
+          {% csrf_token %}
+          <div class="form-row">
+            <div class="form-group">
+              <label for="{{ form.name.id_for_label }}">Full Name</label>
+              {{ form.name }}
+            </div>
+            <div class="form-group">
+              <label for="{{ form.email.id_for_label }}">Email Address</label>
+              {{ form.email }}
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="{{ form.subject.id_for_label }}">Subject</label>
+            {{ form.subject }}
+          </div>
+          <div class="form-group">
+            <label for="{{ form.message.id_for_label }}">Message</label>
+            {{ form.message }}
+          </div>
+          {% if form.errors %}
+          <div style="color: var(--rose); font-size: 0.85rem; margin-bottom: 1rem;">
+            Please fix the errors above and try again.
+          </div>
+          {% endif %}
+          <button type="submit" class="form-submit">
+            Send Message ✉️
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-name">Khia Faith Teje</div>
+    <div class="footer-sub">Computer Science Student · Python Developer</div>
+    <div class="footer-divider"></div>
+    <div class="footer-copy">
+      © 2026 Khia Faith Teje. Built with Django & ♥ in the Philippines.
+    </div>
+  </footer>
+
+  <script src="{% static 'portfolio/js/main.js' %}"></script>
+</body>
+</html>
